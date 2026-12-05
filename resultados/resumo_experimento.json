@@ -1,0 +1,287 @@
+{
+  "dados": {
+    "registros_originais": 11055,
+    "atributos": 30,
+    "valores_ausentes": 0,
+    "duplicatas_exatas": 5206,
+    "percentual_duplicatas": 47.09,
+    "registros_unicos": 5849,
+    "classe_phishing": 3019,
+    "classe_legitimo": 2830,
+    "vetores_unicos": 5785,
+    "vetores_conflitantes": 64,
+    "linhas_em_vetores_conflitantes": 128,
+    "limite_superior_acuracia": 0.9891,
+    "valores_por_atributo": {
+      "having_IP_Address": [
+        -1,
+        1
+      ],
+      "URL_Length": [
+        -1,
+        0,
+        1
+      ],
+      "Shortining_Service": [
+        -1,
+        1
+      ],
+      "having_At_Symbol": [
+        -1,
+        1
+      ],
+      "double_slash_redirecting": [
+        -1,
+        1
+      ],
+      "Prefix_Suffix": [
+        -1,
+        1
+      ],
+      "having_Sub_Domain": [
+        -1,
+        0,
+        1
+      ],
+      "SSLfinal_State": [
+        -1,
+        0,
+        1
+      ],
+      "Domain_registeration_length": [
+        -1,
+        1
+      ],
+      "Favicon": [
+        -1,
+        1
+      ],
+      "port": [
+        -1,
+        1
+      ],
+      "HTTPS_token": [
+        -1,
+        1
+      ],
+      "Request_URL": [
+        -1,
+        1
+      ],
+      "URL_of_Anchor": [
+        -1,
+        0,
+        1
+      ],
+      "Links_in_tags": [
+        -1,
+        0,
+        1
+      ],
+      "SFH": [
+        -1,
+        0,
+        1
+      ],
+      "Submitting_to_email": [
+        -1,
+        1
+      ],
+      "Abnormal_URL": [
+        -1,
+        1
+      ],
+      "Redirect": [
+        0,
+        1
+      ],
+      "on_mouseover": [
+        -1,
+        1
+      ],
+      "RightClick": [
+        -1,
+        1
+      ],
+      "popUpWidnow": [
+        -1,
+        1
+      ],
+      "Iframe": [
+        -1,
+        1
+      ],
+      "age_of_domain": [
+        -1,
+        1
+      ],
+      "DNSRecord": [
+        -1,
+        1
+      ],
+      "web_traffic": [
+        -1,
+        0,
+        1
+      ],
+      "Page_Rank": [
+        -1,
+        1
+      ],
+      "Google_Index": [
+        -1,
+        1
+      ],
+      "Links_pointing_to_page": [
+        -1,
+        0,
+        1
+      ],
+      "Statistical_report": [
+        -1,
+        1
+      ]
+    }
+  },
+  "particao": {
+    "treino": 4679,
+    "teste": 1170,
+    "phishing_teste": 604,
+    "legitimo_teste": 566
+  },
+  "sementes": {
+    "holdout": 42,
+    "cv_interna": 123,
+    "cv_externa_base": 1000,
+    "geral": 0
+  },
+  "grades": {
+    "Regressão Logística": {
+      "model__C": [
+        0.001,
+        0.01,
+        0.1,
+        1,
+        10,
+        100
+      ]
+    },
+    "KNN": {
+      "model__n_neighbors": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        15,
+        21,
+        31
+      ],
+      "model__metric": [
+        "euclidean",
+        "manhattan"
+      ],
+      "model__weights": [
+        "uniform",
+        "distance"
+      ]
+    },
+    "Árvore de Decisão": {
+      "model__max_depth": [
+        3,
+        5,
+        7,
+        10,
+        15,
+        20,
+        null
+      ],
+      "model__criterion": [
+        "gini",
+        "entropy"
+      ],
+      "model__min_samples_leaf": [
+        1,
+        2,
+        5
+      ]
+    },
+    "SVM": [
+      {
+        "model__kernel": [
+          "linear"
+        ],
+        "model__C": [
+          0.01,
+          0.1,
+          1,
+          10
+        ]
+      },
+      {
+        "model__kernel": [
+          "rbf"
+        ],
+        "model__C": [
+          0.1,
+          1,
+          10,
+          100
+        ],
+        "model__gamma": [
+          "scale",
+          0.003,
+          0.01,
+          0.1,
+          0.3
+        ]
+      }
+    ]
+  },
+  "parametros_selecionados": {
+    "Regressão Logística": {
+      "model__C": 0.1
+    },
+    "KNN": {
+      "model__metric": "manhattan",
+      "model__n_neighbors": 3,
+      "model__weights": "distance"
+    },
+    "Árvore de Decisão": {
+      "model__criterion": "entropy",
+      "model__max_depth": 15,
+      "model__min_samples_leaf": 1
+    },
+    "SVM": {
+      "model__C": 10,
+      "model__gamma": "scale",
+      "model__kernel": "rbf"
+    }
+  },
+  "parametros_na_borda_da_grade": {
+    "Regressão Logística": [],
+    "KNN": [],
+    "Árvore de Decisão": [],
+    "SVM": []
+  },
+  "cv_aninhada": {
+    "repeticoes": 5,
+    "folds_externos": 5,
+    "folds_internos": 3,
+    "razao_teste_treino": 0.25000000913337095,
+    "friedman": {
+      "friedman_estatistica": 66.93600000000004,
+      "friedman_p": 1.9326397670548317e-14,
+      "n_blocos": 25
+    }
+  },
+  "ambiente": {
+    "python": "3.12.3",
+    "sklearn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1",
+    "sistema": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39"
+  }
+}
